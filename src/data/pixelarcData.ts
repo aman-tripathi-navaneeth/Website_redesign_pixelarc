@@ -58,6 +58,52 @@ export interface BlogPost {
   body: string[]
 }
 
+export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  '/images/brand-showcase.webp': { width: 1344, height: 756 },
+  '/images/brand-showcase.jpg': { width: 1344, height: 756 },
+  '/images/hero-studio.webp': { width: 1344, height: 756 },
+  '/images/hero-studio.jpg': { width: 1344, height: 756 },
+  '/images/pod-review.webp': { width: 1344, height: 756 },
+  '/images/pod-review.jpg': { width: 1344, height: 756 },
+  '/images/hero-architecture.webp': { width: 1152, height: 864 },
+  '/images/hero-architecture.jpg': { width: 1152, height: 864 },
+  '/images/hero-flatlay.webp': { width: 1152, height: 864 },
+  '/images/hero-flatlay.jpg': { width: 1152, height: 864 },
+  '/images/studio-setup.webp': { width: 1152, height: 864 },
+  '/images/studio-setup.jpg': { width: 1152, height: 864 },
+}
+
+export function getImageDimensions(src: string): { width: number; height: number } {
+  return IMAGE_DIMENSIONS[src] || { width: 1344, height: 756 }
+}
+
+const RESPONSIVE_WEBP_BASES = new Set([
+  '/images/brand-showcase.webp',
+  '/images/hero-architecture.webp',
+  '/images/hero-flatlay.webp',
+  '/images/hero-studio.webp',
+  '/images/pod-review.webp',
+  '/images/studio-setup.webp',
+])
+
+export function getImageProps(
+  src: string,
+  sizes: string
+): { src: string; srcSet?: string; sizes?: string; width: number; height: number } {
+  const { width, height } = getImageDimensions(src)
+  if (!RESPONSIVE_WEBP_BASES.has(src)) {
+    return { src, width, height }
+  }
+  const base = src.slice(0, -'.webp'.length)
+  return {
+    src,
+    srcSet: `${base}-640w.webp 640w, ${base}-960w.webp 960w, ${src} ${width}w`,
+    sizes,
+    width,
+    height,
+  }
+}
+
 export const SITE_INFO = {
   brand: 'pixelarc',
   fullBrand: 'Pixel Arc Digital Innovations',

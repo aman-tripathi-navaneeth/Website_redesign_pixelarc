@@ -4,7 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MainButton } from '../components/MainButton'
 import { ScrollMask } from '../components/ScrollMask'
-import { FAQ_ITEMS, HERO_MEDIA } from '../data/pixelarcData'
+import { FAQ_ITEMS, HERO_MEDIA, getImageProps } from '../data/pixelarcData'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -251,11 +251,9 @@ export function HomePage({ scrollContainerRef, onHeaderStateChange }: HomePagePr
                 style={{ transform: `rotate(${HERO_MEDIA[1].tilt})` }}
               >
                 <img
-                  src={HERO_MEDIA[1].src}
+                  {...getImageProps(HERO_MEDIA[1].src, '(max-width: 639px) 24vw, 16vw')}
                   alt={HERO_MEDIA[1].alt}
-                  width={1152}
-                  height={864}
-                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -265,10 +263,8 @@ export function HomePage({ scrollContainerRef, onHeaderStateChange }: HomePagePr
                 style={{ transform: `rotate(${HERO_MEDIA[0].tilt})` }}
               >
                 <img
-                  src={HERO_MEDIA[0].src}
+                  {...getImageProps(HERO_MEDIA[0].src, '(max-width: 639px) 46vw, 34vw')}
                   alt={HERO_MEDIA[0].alt}
-                  width={1344}
-                  height={756}
                   fetchPriority="high"
                   className="w-full h-full object-cover"
                 />
@@ -279,11 +275,9 @@ export function HomePage({ scrollContainerRef, onHeaderStateChange }: HomePagePr
                 style={{ transform: `rotate(${HERO_MEDIA[2].tilt})` }}
               >
                 <img
-                  src={HERO_MEDIA[2].src}
+                  {...getImageProps(HERO_MEDIA[2].src, '(max-width: 639px) 24vw, 16vw')}
                   alt={HERO_MEDIA[2].alt}
-                  width={1152}
-                  height={864}
-                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -483,10 +477,8 @@ export function HomePage({ scrollContainerRef, onHeaderStateChange }: HomePagePr
               style={{ transform: 'rotate(-4deg)' }}
             >
               <img
-                src="/images/hero-flatlay.webp"
+                {...getImageProps('/images/hero-flatlay.webp', '(max-width: 639px) 90vw, 340px')}
                 alt="Pixel Arc Architecture & Strategy"
-                width={1152}
-                height={864}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover"
@@ -532,10 +524,8 @@ export function HomePage({ scrollContainerRef, onHeaderStateChange }: HomePagePr
         className="relative min-h-[85svh] sm:min-h-[1080px] flex items-center justify-center text-[#FFFFFF] overflow-clip bg-[#11110F]"
       >
         <img
-          src="/images/hero-architecture.webp"
+          {...getImageProps('/images/hero-architecture.webp', '100vw')}
           alt="Pixel Arc headquarters horizon"
-          width={1152}
-          height={864}
           loading="lazy"
           decoding="async"
           className="absolute inset-0 w-full h-full object-cover"

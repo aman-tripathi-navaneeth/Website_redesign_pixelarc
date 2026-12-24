@@ -11,7 +11,7 @@ import {
 } from '@hugeicons/core-free-icons'
 import { MainButton } from '../components/MainButton'
 import BranchedMenu, { type BranchedMenuItem } from '../components/BranchedMenu'
-import { PROCESS_STEPS } from '../data/pixelarcData'
+import { PROCESS_STEPS, getImageProps } from '../data/pixelarcData'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -323,10 +323,8 @@ export function ProcessPage({ scrollContainerRef, onHeaderStateChange }: Process
                 <div className="sm:col-span-7">
                   <div className="w-full aspect-[16/9] rounded-[4px] overflow-hidden bg-[#1B1B18]">
                     <img
-                      src={step.image}
+                      {...getImageProps(step.image, '(max-width: 639px) 92vw, 56vw')}
                       alt={step.title}
-                      width={1344}
-                      height={756}
                       loading="lazy"
                       decoding="async"
                       className="process-img w-full h-full object-cover will-change-transform"

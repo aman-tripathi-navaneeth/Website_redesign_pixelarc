@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { MainButton } from '../components/MainButton'
 import { NotFoundPage } from './NotFoundPage'
-import { BLOG_POSTS, type BlogPost } from '../data/pixelarcData'
+import { BLOG_POSTS, getImageDimensions, getImageProps, type BlogPost } from '../data/pixelarcData'
 import {
   adminApi,
   type BlogCategory,
@@ -148,9 +148,10 @@ export function BlogPage({ onHeaderStateChange }: BlogPageProps) {
     setMeta('property', 'og:url', postUrl)
     setMeta('property', 'og:image', imageUrl)
     setMeta('property', 'og:image:secure_url', imageUrl)
+    const imageDims = getImageDimensions(activePost.image)
     setMeta('property', 'og:image:type', imageUrl.endsWith('.webp') ? 'image/webp' : 'image/jpeg')
-    setMeta('property', 'og:image:width', '1344')
-    setMeta('property', 'og:image:height', '756')
+    setMeta('property', 'og:image:width', String(imageDims.width))
+    setMeta('property', 'og:image:height', String(imageDims.height))
     setMeta('property', 'og:image:alt', activePost.title)
     setMeta('name', 'twitter:title', title)
     setMeta('name', 'twitter:description', desc)
@@ -403,10 +404,8 @@ export function BlogPage({ onHeaderStateChange }: BlogPageProps) {
 
               <figure className="w-full aspect-[16/9] rounded-[4px] overflow-hidden bg-[#11110F] mb-8 m-0">
                 <img
-                  src={activePost.image}
+                  {...getImageProps(activePost.image, '(max-width: 639px) 92vw, 66vw')}
                   alt={activePost.title}
-                  width={1344}
-                  height={756}
                   loading="eager"
                   fetchPriority="high"
                   className="w-full h-full object-cover"
@@ -642,10 +641,8 @@ export function BlogPage({ onHeaderStateChange }: BlogPageProps) {
                         >
                           <div className="w-full sm:w-[38%] aspect-[16/10] rounded-[4px] overflow-hidden bg-[#11110F] shrink-0">
                             <img
-                              src={post.image}
+                              {...getImageProps(post.image, '(max-width: 639px) 92vw, 25vw')}
                               alt={post.title}
-                              width={1344}
-                              height={756}
                               loading="lazy"
                               decoding="async"
                               className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"

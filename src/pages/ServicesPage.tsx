@@ -20,7 +20,7 @@ import {
 } from '@hugeicons/core-free-icons'
 import { MainButton } from '../components/MainButton'
 import BranchedMenu, { type BranchedMenuItem } from '../components/BranchedMenu'
-import { SERVICES_LIST } from '../data/pixelarcData'
+import { SERVICES_LIST, getImageProps } from '../data/pixelarcData'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -504,10 +504,8 @@ export function ServicesPage({ scrollContainerRef, onHeaderStateChange }: Servic
                     }`}
                   >
                     <img
-                      src={service.leftImage}
+                      {...getImageProps(service.leftImage, '(max-width: 639px) 90vw, 25vw')}
                       alt={service.leftCaption}
-                      width={1152}
-                      height={864}
                       loading={idx === 0 ? 'eager' : 'lazy'}
                       decoding="async"
                       className="service-mobile-card-img w-full h-full object-cover will-change-transform"
@@ -551,10 +549,8 @@ export function ServicesPage({ scrollContainerRef, onHeaderStateChange }: Servic
                   style={{ transform: 'rotate(-5deg)' }}
                 >
                   <img
-                    src={activeService.leftImage}
+                    {...getImageProps(activeService.leftImage, '25vw')}
                     alt={activeService.leftCaption}
-                    width={1152}
-                    height={864}
                     decoding="async"
                     className="w-full h-full object-cover"
                   />
@@ -609,10 +605,8 @@ export function ServicesPage({ scrollContainerRef, onHeaderStateChange }: Servic
                   style={{ transform: 'rotate(5deg)' }}
                 >
                   <img
-                    src={activeService.rightImage}
+                    {...getImageProps(activeService.rightImage, '25vw')}
                     alt={activeService.rightCaption}
-                    width={1152}
-                    height={864}
                     decoding="async"
                     className="w-full h-full object-cover"
                   />

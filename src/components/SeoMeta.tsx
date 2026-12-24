@@ -128,6 +128,12 @@ export function SeoMeta() {
       return
     }
 
+    if (isBlogPostRoute) {
+      document.getElementById('pixelarc-breadcrumb-jsonld')?.remove()
+      document.documentElement.removeAttribute('data-route')
+      return
+    }
+
     const seo = knownSeo || ROUTE_SEO['/blogs']
     const fullUrl = `${baseUrl}${seo.canonicalPath}`
     const robotsValue = isAdminRoute ? 'noindex, nofollow' : seo.robots || 'index, follow'

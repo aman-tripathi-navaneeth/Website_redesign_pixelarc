@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { getImageProps } from '../data/pixelarcData'
 import { MainButton } from './MainButton'
 
 interface ScrollMaskProps {
@@ -85,10 +86,8 @@ export function ScrollMask({ scrollContainerRef }: ScrollMaskProps) {
         >
           <img
             ref={imgRef}
-            src="/images/pod-review.webp"
+            {...getImageProps('/images/pod-review.webp', '100vw')}
             alt="Pixel Arc engineering and creative pod reviewing a live product launch"
-            width={1344}
-            height={756}
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover will-change-transform"

@@ -202,6 +202,21 @@ function escapeAttr(val: string): string {
   return val.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 
+const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  '/images/brand-showcase.webp': { width: 1344, height: 756 },
+  '/images/brand-showcase.jpg': { width: 1344, height: 756 },
+  '/images/hero-studio.webp': { width: 1344, height: 756 },
+  '/images/hero-studio.jpg': { width: 1344, height: 756 },
+  '/images/pod-review.webp': { width: 1344, height: 756 },
+  '/images/pod-review.jpg': { width: 1344, height: 756 },
+  '/images/hero-architecture.webp': { width: 1152, height: 864 },
+  '/images/hero-architecture.jpg': { width: 1152, height: 864 },
+  '/images/hero-flatlay.webp': { width: 1152, height: 864 },
+  '/images/hero-flatlay.jpg': { width: 1152, height: 864 },
+  '/images/studio-setup.webp': { width: 1152, height: 864 },
+  '/images/studio-setup.jpg': { width: 1152, height: 864 },
+}
+
 function prerenderRoutesPlugin(siteUrl: string): Plugin {
   const buildTimestamp = new Date().toISOString()
   return {
@@ -236,7 +251,9 @@ function prerenderRoutesPlugin(siteUrl: string): Plugin {
         const isBlogPost = meta.route.startsWith('/blogs/')
         const safeTitle = escapeAttr(meta.title)
         const safeDesc = escapeAttr(meta.description)
-        const routeImage = meta.articleImage ? `${siteUrl}${meta.articleImage}` : `${siteUrl}/images/hero-studio.jpg`
+        const routeImagePath = meta.articleImage || '/images/hero-studio.jpg'
+        const routeImage = `${siteUrl}${routeImagePath}`
+        const routeImageDims = IMAGE_DIMENSIONS[routeImagePath] || { width: 1344, height: 756 }
         const routeImageType = routeImage.endsWith('.webp') ? 'image/webp' : 'image/jpeg'
         const routeImageAlt = isBlogPost ? escapeAttr(meta.h1) : 'Pixel Arc engineers and designers collaborating in the studio'
 
@@ -281,6 +298,14 @@ function prerenderRoutesPlugin(siteUrl: string): Plugin {
           .replace(
             /<meta property="og:image:type" content="[^"]*"\s*\/?>/,
             `<meta property="og:image:type" content="${routeImageType}" />`
+          )
+          .replace(
+            /<meta property="og:image:width" content="[^"]*"\s*\/?>/,
+            `<meta property="og:image:width" content="${routeImageDims.width}" />`
+          )
+          .replace(
+            /<meta property="og:image:height" content="[^"]*"\s*\/?>/,
+            `<meta property="og:image:height" content="${routeImageDims.height}" />`
           )
           .replace(
             /<meta property="og:image:alt" content="[^"]*"\s*\/?>/,
@@ -332,7 +357,7 @@ function prerenderRoutesPlugin(siteUrl: string): Plugin {
           <p>By ${escapeAttr(meta.articleAuthor || 'Pixel Arc Digital Innovations')} · Published ${escapeAttr(meta.articleDate || '2026-12-01')} · Updated ${escapeAttr(meta.articleModified || '2026-12-23')}</p>
           <p>${escapeAttr(meta.lead)}</p>
           <figure>
-            <img src="${escapeAttr(meta.articleImage || '/images/hero-flatlay.webp')}" alt="${escapeAttr(meta.h1)}" width="1344" height="756" loading="eager" />
+            <img src="${escapeAttr(meta.articleImage || '/images/hero-flatlay.webp')}" alt="${escapeAttr(meta.h1)}" width="${routeImageDims.width}" height="${routeImageDims.height}" loading="eager" />
           </figure>
           ${(meta.articleBody || []).map((p) => `<p>${escapeAttr(p)}</p>`).join('\n          ')}
           <nav aria-label="Related links">
@@ -430,7 +455,8 @@ function prerenderRoutesPlugin(siteUrl: string): Plugin {
           })
         }
 
-        const extraLd = `<script type="application/ld+json">${JSON.stringify({
+        const extraLdId = isBlogPost ? 'pixelarc-blogposting-jsonld' : 'pixelarc-breadcrumb-jsonld'
+        const extraLd = `<script id="${extraLdId}" type="application/ld+json">${JSON.stringify({
           '@context': 'https://schema.org',
           '@graph': extraGraph,
         })}</script>\n</head>`

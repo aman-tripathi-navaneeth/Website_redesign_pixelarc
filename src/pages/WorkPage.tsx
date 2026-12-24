@@ -16,7 +16,7 @@ import {
 } from '@hugeicons/core-free-icons'
 import { MainButton } from '../components/MainButton'
 import BranchedMenu, { type BranchedMenuItem } from '../components/BranchedMenu'
-import { WORK_CARDS } from '../data/pixelarcData'
+import { WORK_CARDS, getImageProps } from '../data/pixelarcData'
 
 interface WorkPageProps {
   scrollContainerRef: React.RefObject<HTMLElement | null>
@@ -310,10 +310,8 @@ export function WorkPage({ scrollContainerRef, onHeaderStateChange }: WorkPagePr
               className="work-card absolute w-[50vw] sm:w-[35vw] aspect-[16/10] rounded-[6px] overflow-hidden shadow-[0_30px_80px_rgba(17,17,15,0.28)] bg-[#11110F] text-[#FFFFFF]"
             >
               <img
-                src={card.image}
+                {...getImageProps(card.image, '(max-width: 639px) 50vw, 35vw')}
                 alt={card.client}
-                width={1344}
-                height={756}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover opacity-85"
